@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#21152f">
+    <title>A Little Laugh</title>
+    <style>
+      :root {
+        color-scheme: dark;
+        font-family: system-ui, sans-serif;
+        background: #21152f;
+        color: #fff8f0;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        min-height: 100vh;
+        margin: 0;
+        display: grid;
+        place-items: center;
+        padding: 1.5rem;
+        background: radial-gradient(circle at top, #56316c, #21152f 65%);
+        text-align: center;
+      }
+
+      main {
+        width: min(100%, 38rem);
+        padding: clamp(2rem, 8vw, 4rem);
+        border: 1px solid #ffffff30;
+        border-radius: 1.5rem;
+        background: #ffffff0d;
+        box-shadow: 0 1.5rem 5rem #10091b70;
+      }
+
+      .laugh {
+        display: inline-block;
+        font-size: clamp(4rem, 18vw, 7rem);
+        animation: giggle 1.2s ease-in-out infinite;
+      }
+
+      h1 {
+        margin: 0.5rem 0 1rem;
+        font-size: clamp(2rem, 8vw, 3.25rem);
+      }
+
+      p {
+        color: #e6d9ed;
+        font-size: 1.125rem;
+        line-height: 1.6;
+      }
+
+      button {
+        margin-top: 1rem;
+        padding: 0.85rem 1.25rem;
+        border: 0;
+        border-radius: 999px;
+        background: #ffd166;
+        color: #21152f;
+        font: inherit;
+        font-weight: 700;
+        cursor: pointer;
+      }
+
+      button:hover {
+        background: #ffe09a;
+      }
+
+      button:focus-visible {
+        outline: 3px solid #fff8f0;
+        outline-offset: 4px;
+      }
+
+      @keyframes giggle {
+        0%, 100% { transform: rotate(-8deg) scale(1); }
+        50% { transform: rotate(8deg) scale(1.08); }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        *, *::before, *::after {
+          animation-duration: 0.01ms !important;
+          animation-iteration-count: 1 !important;
+          scroll-behavior: auto !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <div class="laugh" aria-hidden="true">😂</div>
+      <h1>Okay, you got me!</h1>
+      <p id="message" aria-live="polite">
+        You found the page that laughs at you. Don't worry — it's the friendly kind.
+      </p>
+      <button id="laugh-button" type="button">Make me laugh again</button>
+    </main>
+    <script>
+      const messages = [
+        "You found the page that laughs at you. Don't worry — it's the friendly kind.",
+        "Ha! Your curiosity brought you all the way here.",
+        "That was a top-tier button press. Absolutely iconic.",
+        "We'd tell another joke, but you're already smiling."
+      ];
+      const message = document.querySelector("#message");
+      const button = document.querySelector("#laugh-button");
+      let nextMessage = 1;
+
+      button.addEventListener("click", () => {
+        message.textContent = messages[nextMessage];
+        nextMessage = (nextMessage + 1) % messages.length;
+      });
+    </script>
+  </body>
+</html>
